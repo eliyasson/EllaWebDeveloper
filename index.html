@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ella Website Developer - Project Requirements & Pricing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3a7bd5;
+            --secondary: #2c3e50;
+            --accent: #00d2ff;
+            --light: #f8f9fa;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4eaf1 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo i {
+            margin-right: 15px;
+            background: white;
+            color: var(--primary);
+            padding: 12px;
+            border-radius: 50%;
+        }
+        
+        header h1 {
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+        
+        header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .special-offer {
+            background: linear-gradient(to right, #ff8a00, #ff2070);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 900px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+            color: var(--primary);
+            background: var(--light);
+            padding: 10px;
+            border-radius: 50%;
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 20px 0 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(58, 123, 213, 0.1);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        button i {
+            margin: 0 5px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2c69bb;
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--danger);
+        }
+        
+        .progress-container {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            width: 25%;
+            transition: width 0.3s ease;
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .btn-prev {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-next {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-prev:hover {
+            background: #1e2a36;
+        }
+        
+        .btn-next:hover {
+            background: #2c69bb;
+        }
+        
+        .btn-submit {
+            background: var(--success);
+            color: white;
+            display: none;
+        }
+        
+        .btn-submit:hover {
+            background: #218838;
+        }
+        
+        .section-indicator {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .feature-list {
+            list-style: none;
+        }
+        
+        .feature-item {
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-item:hover {
+            border-color: var(--primary);
+            background: #f8fbff;
+        }
+        
+        .feature-item input {
+            width: auto;
+            margin-right: 15px;
+        }
+        
+        .feature-info {
+            flex-grow: 1;
+        }
+        
+        .feature-title {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .feature-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .feature-hours {
+            color: var(--primary);
+            font-weight: 600;
+            min-width: 100px;
+            text-align: right;
+        }
+        
+        .price-summary {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .summary-total {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            border-bottom: none;
+            border-top: 2px solid var(--primary);
+            margin-top: 10px;
+        }
+        
+        .rate-slider {
+            margin: 20px 0;
+        }
+        
+        .slider-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .slider-container input {
+            flex-grow: 1;
+            margin: 0 15px;
+        }
+        
+        .contact-info {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--secondary);
+        }
+        
+        .contact-info a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .info-box {
+            background: #e8f4ff;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .section-title {
+            background: var(--light);
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin: 25px 0 15px;
+            color: var(--secondary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .thank-you {
+            text-align: center;
+            padding: 50px 20px;
+            display: none;
+        }
+        
+        .thank-you i {
+            font-size: 60px;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+        
+        .thank-you h2 {
+            color: var(--secondary);
+            border: none;
+            margin-bottom: 15px;
+            justify-content: center;
+        }
+        
+        .formsubmit-info {
+            background: #e8f4ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .redirect-notice {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-laptop-code"></i>
+                Ella Website Developer
+            </div>
+            <h1>Website Project Requirements Form</h1>
+            <p>Please provide the following information to help us understand your project needs and prepare an accurate quote.</p>
+        </header>
+        
+        <div class="special-offer">
+            <i class="fas fa-gift"></i> Special Offer: Only €20/hour for high-quality website development!
+        </div>
+        
+        <div class="content">
+            <div class="left-column">
+                <div class="card">
+                    <h2><i class="fas fa-clipboard-list"></i> Project Requirements</h2>
+                    
+                    <div class="progress-container">
+                        <div class="section-indicator">Section <span id="current-section">1</span> of 4</div>
+                        <div class="progress-bar">
+                            <div class="progress" id="progress"></div>
+                        </div>
+                    </div>
+                    
+                    <form id="requirements-form" action="https://formsubmit.co/eliyasson11@gmail.com" method="POST">
+                        <!-- FormSubmit Configuration -->
+                        <input type="hidden" name="_subject" value="New Project Inquiry - Ella Website Developer">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_next" value="https://www.ellakauppa.com">
+                        
+                        <!-- Section 1: Business & Branding -->
+                        <div class="form-section active" id="section1">
+                            <h3><i class="fas fa-building"></i> Business & Branding Information</h3>
+                            
+                            <div class="form-group">
+                                <label for="clientName" class="required">Your Name</label>
+                                <input type="text" id="clientName" name="clientName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="clientEmail" class="required">Your Email</label>
+                                <input type="email" id="clientEmail" name="clientEmail" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="businessName" class="required">Business Name</label>
+                                <input type="text" id="businessName" name="businessName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="businessType">Business Type</label>
+                                <select id="businessType" name="businessType">
+                                    <option value="">Select your business type</option>
+                                    <option value="event">Event Rentals (weddings, parties)</option>
+                                    <option value="construction">Construction Equipment</option>
+                                    <option value="electronic">Electronic Devices</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="btn-container">
+                                <div></div>
+                                <button type="button" class="btn-next" onclick="showSection(2)">Next <i class="fas fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        
+                        <!-- Section 2: Inventory & Rental Details -->
+                        <div class="form-section" id="section2">
+                            <h3><i class="fas fa-boxes"></i> Inventory & Rental Management</h3>
+                            
+                            <div class="form-group">
+                                <label for="categories" class="required">Rental Categories</label>
+                                <textarea id="categories" name="categories" required placeholder="e.g., Tables, Chairs, Tents, Audio Equipment, Tableware"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="itemCount">Approximate Number of Rental Items</label>
+                                <input type="number" id="itemCount" name="itemCount" min="1" placeholder="e.g., 50">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bookingSystem">Preferred Booking System</label>
+                                <select id="bookingSystem" name="bookingSystem">
+                                    <option value="">Select preferred booking method</option>
+                                    <option value="instant">Instant Online Booking & Payment</option>
+                                    <option value="request">Request Form with Manual Confirmation</option>
+                                </select>
+                            </div>
+                            
+                            <div class="btn-container">
+                                <button type="button" class="btn-prev" onclick="showSection(1)"><i class="fas fa-arrow-left"></i> Previous</button>
+                                <button type="button" class="btn-next" onclick="showSection(3)">Next <i class="fas fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        
+                        <!-- Section 3: Payment & Features -->
+                        <div class="form-section" id="section3">
+                            <h3><i class="fas fa-credit-card"></i> Payment Options & Website Features</h3>
+                            
+                            <div class="form-group">
+                                <label for="paymentMethods">Preferred Payment Methods</label>
+                                <select id="paymentMethods" name="paymentMethods">
+                                    <option value="">Select payment methods</option>
+                                    <option value="creditcard">Credit/Debit Cards</option>
+                                    <option value="paypal">PayPal</option>
+                                    <option value="bank">Bank Transfer</option>
+                                    <option value="multiple">Multiple Options</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="features">Required Website Features</label>
+                                <textarea id="features" name="features" placeholder="e.g., Customer accounts, inventory management, online payments, booking calendar, delivery tracking"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="delivery">Delivery/Pickup Options</label>
+                                <select id="delivery" name="delivery">
+                                    <option value="pickup">Customer pickup only</option>
+                                    <option value="delivery">We offer delivery</option>
+                                    <option value="both">Both pickup and delivery</option>
+                                </select>
+                            </div>
+                            
+                            <div class="btn-container">
+                                <button type="button" class="btn-prev" onclick="showSection(2)"><i class="fas fa-arrow-left"></i> Previous</button>
+                                <button type="button" class="btn-next" onclick="showSection(4)">Next <i class="fas fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        
+                        <!-- Section 4: Additional Info -->
+                        <div class="form-section" id="section4">
+                            <h3><i class="fas fa-info-circle"></i> Additional Information & Timeline</h3>
+                            
+                            <div class="form-group">
+                                <label for="timeline">Desired Timeline</label>
+                                <select id="timeline" name="timeline">
+                                    <option value="">Select timeline</option>
+                                    <option value="urgent">As soon as possible</option>
+                                    <option value="1month">Within 1 month</option>
+                                    <option value="3months">Within 3 months</option>
+                                    <option value="flexible">Flexible</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="budget">Project Budget Range (€)</label>
+                                <select id="budget" name="budget">
+                                    <option value="">Select your budget range</option>
+                                    <option value="1000-2000">€1,000 - €2,000</option>
+                                    <option value="2000-5000">€2,000 - €5,000</option>
+                                    <option value="5000-10000">€5,000 - €10,000</option>
+                                    <option value="10000+">€10,000+</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="additional">Additional Comments or Requirements</label>
+                                <textarea id="additional" name="additional" placeholder="Any other details about your project"></textarea>
+                            </div>
+                            
+                            <!-- Hidden fields for pricing calculator data -->
+                            <input type="hidden" id="selectedFeatures" name="selectedFeatures" value="">
+                            <input type="hidden" id="estimatedHours" name="estimatedHours" value="">
+                            <input type="hidden" id="estimatedPrice" name="estimatedPrice" value="">
+                            
+                            <div class="btn-container">
+                                <button type="button" class="btn-prev" onclick="showSection(3)"><i class="fas fa-arrow-left"></i> Previous</button>
+                                <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Submit Information</button>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <!-- Thank You Message -->
+                    <div class="thank-you" id="thankYou">
+                        <i class="fas fa-check-circle"></i>
+                        <h2><i class="fas fa-check"></i> Thank You!</h2>
+                        <p>We've received your information and will contact you shortly with a detailed proposal.</p>
+                        
+                        <div class="redirect-notice">
+                            <p><i class="fas fa-info-circle"></i> You will be redirected to www.ellakauppa.com in <span id="countdown">5</span> seconds</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2><i class="fas fa-clipboard-check"></i> Must-Have Items Checklist</h2>
+                    <p>Please provide these items before development begins:</p>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-table"></i> Product Inventory
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="inventoryCheck" name="inventoryCheck">
+                        <label for="inventoryCheck">Complete product inventory (CSV or spreadsheet)</label>
+                    </div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-images"></i> Visual Assets
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="imagesCheck" name="imagesCheck">
+                        <label for="imagesCheck">High-quality images (1-3 per item)</label>
+                    </div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-tags"></i> Pricing Rules
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="pricingCheck" name="pricingCheck">
+                        <label for="pricingCheck">Detailed pricing rules and structure</label>
+                    </div>
+                    
+                    <div class="info-box">
+                        <p><strong>Note:</strong> Without these items, development cannot be implemented correctly.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-column">
+                <div class="card">
+                    <h2><i class="fas fa-calculator"></i> Pricing Calculator</h2>
+                    <p>Select the features you need for your rental website:</p>
+                    
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <input type="checkbox" id="feature1" data-hours-min="20" data-hours-max="30" checked>
+                            <div class="feature-info">
+                                <div class="feature-title">Basic Website</div>
+                                <div class="feature-desc">Product catalog, informational pages, contact form</div>
+                            </div>
+                            <div class="feature-hours">20-30 hrs</div>
+                        </li>
+                        
+                        <li class="feature-item">
+                            <input type="checkbox" id="feature2" data-hours-min="20" data-hours-max="40">
+                            <div class="feature-info">
+                                <div class="feature-title">Booking Engine</div>
+                                <div class="feature-desc">Real-time availability checking, reservation system</div>
+                            </div>
+                            <div class="feature-hours">20-40 hrs</div>
+                        </li>
+                        
+                        <li class="feature-item">
+                            <input type="checkbox" id="feature3" data-hours-min="4" data-hours-max="8">
+                            <div class="feature-info">
+                                <div class="feature-title">Payment Integration</div>
+                                <div class="feature-desc">Stripe, PayPal, or other payment gateway</div>
+                            </div>
+                            <div class="feature-hours">4-8 hrs</div>
+                        </li>
+                        
+                        <li class="feature-item">
+                            <input type="checkbox" id="feature4" data-hours-min="8" data-hours-max="15">
+                            <div class="feature-info">
+                                <div class="feature-title">Delivery/Logistics Module</div>
+                                <div class="feature-desc">Delivery scheduling, zones, and fee calculation</div>
+                            </div>
+                            <div class="feature-hours">8-15 hrs</div>
+                        </li>
+                        
+                        <li class="feature-item">
+                            <input type="checkbox" id="feature5" data-hours-min="8" data-hours-max="12">
+                            <div class="feature-info">
+                                <div class="feature-title">Multilingual Support</div>
+                                <div class="feature-desc">Finnish/English language switching</div>
+                            </div>
+                            <div class="feature-hours">8-12 hrs</div>
+                        </li>
+                        
+                        <li class="feature-item">
+                            <input type="checkbox" id="feature6" data-hours-min="10" data-hours-max="20">
+                            <div class="feature-info">
+                                <div class="feature-title">Admin Dashboard</div>
+                                <div class="feature-desc">Inventory management, order processing, analytics</div>
+                            </div>
+                            <div class="feature-hours">10-20 hrs</div>
+                        </li>
+                        
+                        <li class="feature-item">
+                            <input type="checkbox" id="feature7" data-hours-min="6" data-hours-max="12" checked>
+                            <div class="feature-info">
+                                <div class="feature-title">Testing & QA</div>
+                                <div class="feature-desc">Comprehensive testing across devices and browsers</div>
+                            </div>
+                            <div class="feature-hours">6-12 hrs</div>
+                        </li>
+                        
+                        <li class="feature-item">
+                            <input type="checkbox" id="feature8" data-hours-min="2" data-hours-max="4" checked>
+                            <div class="feature-info">
+                                <div class="feature-title">Deployment & Hosting Setup</div>
+                                <div class="feature-desc">Server configuration and website deployment</div>
+                            </div>
+                            <div class="feature-hours">2-4 hrs</div>
+                        </li>
+                    </ul>
+                    
+                    <div class="rate-slider">
+                        <label for="hourlyRate">Hourly Rate: <output id="rateValue">20</output> €/hr</label>
+                        <div class="slider-container">
+                            <span>15</span>
+                            <input type="range" id="hourlyRate" min="15" max="30" value="20" step="5">
+                            <span>30</span>
+                        </div>
+                        <p class="special-offer" style="padding: 8px; margin-top: 10px;">
+                            <i class="fas fa-tag"></i> Special Rate: €20/hour (Originally €40-60/hour)
+                        </p>
+                    </div>
+                    
+                    <div class="price-summary">
+                        <h3>Price Estimate</h3>
+                        <div class="summary-row">
+                            <span>Minimum Hours:</span>
+                            <span id="minHours">26</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Maximum Hours:</span>
+                            <span id="maxHours">42</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Hourly Rate:</span>
+                            <span><span id="displayRate">20</span> €/hr</span>
+                        </div>
+                        <div class="summary-row summary-total">
+                            <span>Total Estimate:</span>
+                            <span><span id="minTotal">520</span> € - <span id="maxTotal">840</span> €</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2><i class="fas fa-info-circle"></i> How It Works</h2>
+                    <div class="info-box">
+                        <p><strong>1.</strong> Fill out the project requirements form</p>
+                        <p><strong>2.</strong> Select the features you want for your rental website</p>
+                        <p><strong>3.</strong> See the instant price estimate at our special €20/hour rate</p>
+                        <p><strong>4.</strong> Submit your information and we'll get in touch</p>
+                        <p><strong>5.</strong> Provide the must-have items to begin development</p>
+                    </div>
+                    
+                    <p>Once we receive your must-have items, we can provide a more accurate quote and begin development.</p>
+                    
+                    <div class="contact-info">
+                        <p>Have questions? Contact us at <a href="mailto:eliyasson11@gmail.com">eliyasson11@gmail.com</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form navigation
+        let currentSection = 1;
+        const totalSections = 4;
+        
+        function showSection(sectionNumber) {
+            // Hide current section
+            document.getElementById(`section${currentSection}`).classList.remove('active');
+            
+            // Show new section
+            document.getElementById(`section${sectionNumber}`).classList.add('active');
+            
+            // Update current section
+            currentSection = sectionNumber;
+            
+            // Update progress bar
+            const progressPercentage = (currentSection / totalSections) * 100;
+            document.getElementById('progress').style.width = `${progressPercentage}%`;
+            
+            // Update section indicator
+            document.getElementById('current-section').textContent = currentSection;
+            
+            // Show/hide buttons
+            if (currentSection === totalSections) {
+                document.querySelector('.btn-submit').style.display = 'block';
+                document.querySelector('.btn-next').style.display = 'none';
+            } else {
+                document.querySelector('.btn-submit').style.display = 'none';
+                document.querySelector('.btn-next').style.display = 'block';
+            }
+            
+            if (currentSection === 1) {
+                document.querySelector('.btn-prev').style.display = 'none';
+            } else {
+                document.querySelector('.btn-prev').style.display = 'block';
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Update pricing calculator when features are selected/deselected
+        const featureCheckboxes = document.querySelectorAll('.feature-list input[type="checkbox"]');
+        const hourlyRateSlider = document.getElementById('hourlyRate');
+        const rateValue = document.getElementById('rateValue');
+        const displayRate = document.getElementById('displayRate');
+        const minHours = document.getElementById('minHours');
+        const maxHours = document.getElementById('maxHours');
+        const minTotal = document.getElementById('minTotal');
+        const maxTotal = document.getElementById('maxTotal');
+        
+        function updatePricing() {
+            let totalMin = 0;
+            let totalMax = 0;
+            
+            featureCheckboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    totalMin += parseInt(checkbox.dataset.hoursMin);
+                    totalMax += parseInt(checkbox.dataset.hoursMax);
+                }
+            });
+            
+            const rate = parseInt(hourlyRateSlider.value);
+            
+            minHours.textContent = totalMin;
+            maxHours.textContent = totalMax;
+            displayRate.textContent = rate;
+            minTotal.textContent = totalMin * rate;
+            maxTotal.textContent = totalMax * rate;
+            
+            // Update hidden fields for form submission
+            document.getElementById('estimatedHours').value = `${totalMin}-${totalMax} hours`;
+            document.getElementById('estimatedPrice').value = `${totalMin * rate}-${totalMax * rate} €`;
+            
+            // Update selected features
+            const selectedFeatures = [];
+            featureCheckboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    selectedFeatures.push(checkbox.nextElementSibling.querySelector('.feature-title').textContent);
+                }
+            });
+            document.getElementById('selectedFeatures').value = selectedFeatures.join(', ');
+        }
+        
+        // Initialize pricing calculator
+        featureCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', updatePricing);
+        });
+        
+        hourlyRateSlider.addEventListener('input', function() {
+            rateValue.textContent = this.value;
+            updatePricing();
+        });
+        
+        // Initialize with default values
+        updatePricing();
+        
+        // Handle form submission
+        document.getElementById('requirements-form').addEventListener('submit', function(e) {
+            // Show thank you message
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.getElementById('thankYou').style.display = 'block';
+            document.querySelector('.progress-container').style.display = 'none';
+            
+            // Start countdown for redirect
+            let seconds = 5;
+            const countdownElement = document.getElementById('countdown');
+            
+            const countdownInterval = setInterval(function() {
+                seconds--;
+                countdownElement.textContent = seconds;
+                
+                if (seconds <= 0) {
+                    clearInterval(countdownInterval);
+                    window.location.href = 'https://www.ellakauppa.com';
+                }
+            }, 1000);
+            
+            // FormSubmit will handle the actual submission
+        });
+        
+        // Initialize the form
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection(1);
+        });
+    </script>
+</body>
+</html>
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="application-name" content="QR Code Generator">
+
+    <title>QR Code Generator</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+    
+    <script src="js/qrcode.min.js"></script>
+    
+    <style>
+        :root {
+            --bg: #ffffff;
+            --fg: #212529;
+            --card-bg: #ffffff;
+            --muted: #6c757d;
+        }
+        body.dark {
+            --bg: #0f1115;
+            --fg: #e6e6e6;
+            --card-bg: #151922;
+            --muted: #9aa4b2;
+        }
+        body {
+            background: var(--bg);
+            color: var(--fg);
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(0,0,0,.06);
+        }
+        #qrcode {
+            margin-top: 15px;
+        }
+        #qrcode > img,
+        #qrcode > canvas {
+            max-width: 100%;
+            height: auto;
+        }
+        .container {
+            padding-top: 20px;
+        }
+        .footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: var(--card-bg);
+            padding: 1em;
+            border-top: 1px solid rgba(0,0,0,.06);
+        }
+        .footer > p {
+            margin-bottom: 0;
+            color: var(--muted);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="mb-0">QR Code Generator</h1>
+            <button id="themeToggle" class="btn btn-sm btn-outline-secondary" type="button" aria-label="Toggle dark mode">Dark mode</button>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="input-group mb-3">
+                    <input id="text" type="text" class="form-control" placeholder="Enter text or URL"
+                        aria-label="Text for creating QR code" aria-describedby="generate-button">
+                    <div class="input-group-append">
+                        <button id="generateBtn" class="btn btn-primary" type="button">Generate</button>
+                    </div>
+                </div>
+
+                <div class="row align-items-end">
+                    <div class="col-12 col-md-4 mb-3">
+                        <label for="size" class="mb-1">Size</label>
+                        <input id="size" type="range" class="custom-range w-100" min="128" max="1024" step="64" value="512">
+                        <div class="small text-muted"><span id="sizeValue">512</span> px</div>
+                    </div>
+                    <div class="col-6 col-md-2 mb-3">
+                        <label for="ecLevel" class="mb-1">Error correction</label>
+                        <select id="ecLevel" class="form-control">
+                            <option value="L">L (7%)</option>
+                            <option value="M">M (15%)</option>
+                            <option value="Q">Q (25%)</option>
+                            <option value="H">H (30%)</option>
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-3 mb-3">
+                        <label for="fgColor" class="mb-1">Foreground</label>
+                        <input id="fgColor" type="color" class="form-control" value="#000000">
+                    </div>
+                    <div class="col-6 col-md-3 mb-3">
+                        <label for="bgColor" class="mb-1">Background</label>
+                        <input id="bgColor" type="color" class="form-control" value="#ffffff">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="qrcode" class="d-flex justify-content-center"></div>
+        <br>
+        <h5 id="urlText" class="text-center"></h5>
+        <br>
+        <div class="d-flex justify-content-center" style="margin-bottom: 50px;">
+            <button id="downloadButton" class="btn btn-outline-primary btn-lg mr-2" type="button" style="display: none;">Download ⬇️</button>
+            <button id="clearButton" class="btn btn-outline-secondary btn-lg" type="button">Clear</button>
+        </div>
+        <br>
+    </div>
+    <script>
+        (function() {
+            const elements = {
+                input: document.getElementById('text'),
+                qrcode: document.getElementById('qrcode'),
+                urlText: document.getElementById('urlText'),
+                downloadButton: document.getElementById('downloadButton'),
+                clearButton: document.getElementById('clearButton'),
+                generateBtn: document.getElementById('generateBtn'),
+                size: document.getElementById('size'),
+                sizeValue: document.getElementById('sizeValue'),
+                ecLevel: document.getElementById('ecLevel'),
+                fgColor: document.getElementById('fgColor'),
+                bgColor: document.getElementById('bgColor'),
+                themeToggle: document.getElementById('themeToggle')
+            };
+
+            let lastRenderTimeout = null;
+
+            function debounce(fn, delay) {
+                return function(...args) {
+                    clearTimeout(lastRenderTimeout);
+                    lastRenderTimeout = setTimeout(() => fn.apply(this, args), delay);
+                };
+            }
+
+            function sanitizeFileName(name) {
+                return name.replace(/[^a-z0-9-_\.]+/gi, '_').slice(0, 50) || 'qrcode';
+            }
+
+            function clearQRCode() {
+                elements.qrcode.innerHTML = '';
+                elements.urlText.innerText = '';
+                elements.downloadButton.style.display = 'none';
+            }
+
+            function renderQRCode() {
+                const text = elements.input.value.trim();
+                elements.qrcode.innerHTML = '';
+                if (!text) {
+                    clearQRCode();
+                    return;
+                }
+                const size = parseInt(elements.size.value, 10) || 512;
+                const correctLevel = QRCode.CorrectLevel[elements.ecLevel.value] || QRCode.CorrectLevel.M;
+                new QRCode(elements.qrcode, {
+                    text: text,
+                    width: size,
+                    height: size,
+                    colorDark: elements.fgColor.value || '#000000',
+                    colorLight: elements.bgColor.value || '#ffffff',
+                    correctLevel: correctLevel
+                });
+                elements.urlText.innerText = text;
+                elements.downloadButton.style.display = 'block';
+            }
+
+            function downloadQRCodeHandler() {
+                const canvas = elements.qrcode.querySelector('canvas');
+                const img = elements.qrcode.querySelector('img');
+                let dataUrl = '';
+                if (canvas) {
+                    dataUrl = canvas.toDataURL('image/png');
+                } else if (img && img.src) {
+                    dataUrl = img.src;
+                } else {
+                    return;
+                }
+                const link = document.createElement('a');
+                const base = sanitizeFileName(elements.input.value.trim());
+                link.download = base + '_' + (elements.size.value || 512) + 'px.png';
+                link.href = dataUrl;
+                link.click();
+            }
+
+            // Theme handling
+            const THEME_KEY = 'qr_theme';
+            function applyTheme(theme) {
+                document.body.classList.toggle('dark', theme === 'dark');
+                elements.themeToggle.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+            }
+            const savedTheme = localStorage.getItem(THEME_KEY) || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            applyTheme(savedTheme);
+            elements.themeToggle.addEventListener('click', () => {
+                const next = document.body.classList.contains('dark') ? 'light' : 'dark';
+                localStorage.setItem(THEME_KEY, next);
+                applyTheme(next);
+            });
+
+            // Wire up events
+            elements.generateBtn.addEventListener('click', renderQRCode);
+            elements.input.addEventListener('keydown', (e) => { if (e.key === 'Enter') renderQRCode(); });
+            elements.input.addEventListener('input', debounce(renderQRCode, 300));
+            elements.size.addEventListener('input', () => {
+                elements.sizeValue.textContent = elements.size.value;
+            });
+            elements.size.addEventListener('change', renderQRCode);
+            elements.ecLevel.addEventListener('change', renderQRCode);
+            elements.fgColor.addEventListener('change', renderQRCode);
+            elements.bgColor.addEventListener('change', renderQRCode);
+            elements.clearButton.addEventListener('click', () => {
+                elements.input.value = '';
+                clearQRCode();
+                elements.input.focus();
+            });
+            elements.downloadButton.addEventListener('click', downloadQRCodeHandler);
+
+            // Initial size label
+            elements.sizeValue.textContent = elements.size.value;
+        })();
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swName = 'service-worker.js';
+                const swPath = new URL(swName, window.location).pathname;
+                navigator.serviceWorker.register(swPath).then((registration) => {
+                    console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                }, (err) => {
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+    </script>
+</body>
+
+<footer>
+    <div class="footer">
+        <p class="text-center">
+            Built with <a href="https://www.ellakauppa.com" target="_blank">Ellakauppa</a>.
+        </p>
+    </div>
+</footer>
+
+</html> -->
